@@ -1,0 +1,19 @@
+name: MythicalMagnet
+version: ${version}
+main: dev.lightningman.magnet.MagnetAddon
+api-version: '26.2'
+description: Drives the Nexo mythical_magnet item (toggle, pull, per-player whitelist). Nexo optional.
+softdepend: [Nexo]
+
+commands:
+  magnet:
+    description: Toggle the magnet, edit its whitelist, or (admin) give a test magnet / reload.
+    usage: /magnet [on | off | toggle | whitelist | give <player> | reload]
+
+permissions:
+  magnet.use:
+    description: Use magnet items
+    default: true
+  magnet.admin:
+    description: /magnet give and /magnet reload
+    default: op

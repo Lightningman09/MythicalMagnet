@@ -1,0 +1,23 @@
+# ticks between pulls
+interval-ticks: 2
+
+# used when nexo isn't installed or the item has no Mechanics.magnet section
+fallback-magnet:
+  item-ids:
+    - mythical_magnet
+  settings:
+    radius: 8
+    pull_speed: 0.6
+    own_items_only: true
+    attract_thrown_items: true
+    require_in_hand: false
+    whitelist: true
+    max_entries: 45
+
+# <item> = the item's name
+messages:
+  enabled: "<gold>Mythical magnet enabled!"
+  disabled: "<gold>Mythical magnet disabled!"
+  menu-title: "<dark_gray><item> Whitelist"
+  list-full: "<red>Your magnet list is full."
+  no-magnet: "<red>You need a magnet to do that."
