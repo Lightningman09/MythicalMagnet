@@ -21,6 +21,7 @@ import java.util.List;
 public final class MagnetAddon extends JavaPlugin {
 
     public static final NamespacedKey NEXO_ID = new NamespacedKey("nexo", "id");
+    public static final NamespacedKey BUNDLE_IDS = new NamespacedKey("mythicalbundle", "ids");
 
     private PlayerStore store;
     private OwnershipTracker ownership;
@@ -94,7 +95,10 @@ public final class MagnetAddon extends JavaPlugin {
 
     public @Nullable MagnetSettings settings(@Nullable ItemStack stack) {
         String id = nexoId(stack);
-        if (id == null) return null;
+        return id == null ? null : settingsFor(id);
+    }
+
+    public @Nullable MagnetSettings settingsFor(String id) {
         if (nexo != null) {
             MagnetSettings s = nexo.settings(id);
             if (s != null) return s;
@@ -115,6 +119,15 @@ public final class MagnetAddon extends JavaPlugin {
         for (ItemStack s : inv.getContents()) {
             MagnetSettings m = settings(s);
             if (m != null && !m.requireInHand()) return new MagnetHit(s, m);
+        }
+        for (ItemStack s : inv.getContents()) {
+            if (s == null || s.getType().isAir() || !s.hasItemMeta()) continue;
+            String ids = s.getItemMeta().getPersistentDataContainer().get(BUNDLE_IDS, PersistentDataType.STRING);
+            if (ids == null) continue;
+            for (String id : ids.split(",")) {
+                MagnetSettings m = settingsFor(id);
+                if (m != null && !m.requireInHand()) return new MagnetHit(s, m);
+            }
         }
         return null;
     }
